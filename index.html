@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Los Cabos</title>
+<meta name="description" content="A cliffside resort where the desert meets the ocean. Suites, villas, spa and dining in Los Cabos.">
+<meta name="theme-color" content="#1d1747">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%232b1f74'/%3E%3Cpath d='M7.5 18V11a4.5 4.5 0 0 1 9 0v7M5.5 18h13' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12.5' r='1.6' fill='%23f2874a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/compound.jpg">
+<link rel="stylesheet" href="css/style.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('lumoraTheme')}catch(e){}var r=document.documentElement;if(t)r.dataset.theme=t;else if(!r.dataset.theme)r.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()</script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6.5 20V11a5.5 5.5 0 0 1 11 0v9"/><path d="M3.5 20h17"/><circle cx="12" cy="12.6" r="1.9"/><path d="M9.5 16.4h5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9.5 22v-7h5v7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4.5 4V5a2 2 0 0 1 2-2H19a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.8 8.5 2.8 8.5H3.2S6 15.5 6 9"/><path d="M10.2 20.8a2 2 0 0 0 3.6 0"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4M11 19l-7-7 7-7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="m15 4.5 6 6-6 6"/><path d="M21 10.5H10a6.5 6.5 0 0 0-6.5 6.5v2.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 5v15M2 9h17a3 3 0 0 1 3 3v8M2 16.5h20M6 9v7.5"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.6 1.6 0 0 0-2.5 1V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M2 12h20M7 19v2M17 19v2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 17v4M17 19h4"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m21.5 7-9.5 6-9.5-6"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7c.6.5 1.2 1 2.5 1C7 8 7 6 9.5 6s2.4 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12.5c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.4 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.4 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 10V2M4.9 10.9l1.4 1.4M2 18h2M20 18h2M17.7 12.3l1.4-1.4M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.1a.5.5 0 0 0 .8-.4V8.3a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6.2A2 2 0 0 1 6.9 5.5h10.2a2 2 0 0 1 1.9 1.3L21 13v5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-11v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></symbol>
+</svg>
+
+<!-- Preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg class="loader-mark" viewBox="0 0 24 24"><use href="#i-logo"/></svg>
+    <p class="loader-name">Lumora</p>
+    <div class="loader-bar"><i id="loadBar"></i></div>
+    <p class="loader-pct"><span id="loadPct">0</span>%</p>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- Navbar -->
+<header class="nav" id="nav">
+  <a class="pill glass nav-brand" href="#top" aria-label="Lumora home">
+    <span class="nav-mark"><svg class="ico"><use href="#i-logo"/></svg></span>
+    <span class="nav-word">Lumora</span>
+  </a>
+  <nav class="pill glass nav-links" id="navLinks" aria-label="Main">
+    <span class="nav-ind" id="navInd" aria-hidden="true"></span>
+    <a href="#stay">Stay</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#grounds">Grounds</a>
+    <a href="#dining">Dining</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-end">
+    <a class="pill glass nav-book magnetic" href="#book"><span>Book a stay</span><svg class="ico sun-arrow"><use href="#i-up-right"/></svg></a>
+    <button class="pill glass nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-bg"></div>
+  <nav class="menu-links" aria-label="Mobile">
+    <a href="#stay" style="--i:0">Stay</a>
+    <a href="#rooms" style="--i:1">Rooms</a>
+    <a href="#experiences" style="--i:2">Experiences</a>
+    <a href="#grounds" style="--i:3">Grounds</a>
+    <a href="#dining" style="--i:4">Dining</a>
+    <a href="#gallery" style="--i:5">Gallery</a>
+    <a href="#contact" style="--i:6">Contact</a>
+  </nav>
+  <div class="menu-foot" style="--i:7">
+    <a class="btn btn-sun" href="#book">Book a stay <svg class="ico"><use href="#i-up-right"/></svg></a>
+    <p>Km 19 Coastal Road, Los Cabos, Mexico</p>
+  </div>
+</div>
+
+<main>
+<!-- HERO: camera tour -->
+<section class="hero" id="top" aria-label="Camera tour of Lumora">
+  <div class="frame" id="frame">
+    <div class="tour" id="tour"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="grain" id="grain" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+
+    <h1 class="hero-title" id="heroTitle">New Way Of Staying</h1>
+    <p class="hero-lede rv-hero">Walk the grounds, step inside and find the suite that feels like yours. A cliffside hideaway where the desert meets the ocean.</p>
+
+    <!-- Side rail -->
+    <aside class="rail rv-hero" id="rail" aria-label="Quick actions">
+      <div class="rail-group glass">
+        <button class="rail-btn is-active" data-act="home" aria-label="Home"><svg class="ico"><use href="#i-home"/></svg><span class="tip">Home</span></button>
+        <button class="rail-btn" data-act="search" aria-label="Find dates"><svg class="ico"><use href="#i-search"/></svg><span class="tip">Find dates</span></button>
+        <button class="rail-btn" data-act="rooms" aria-label="Rooms"><svg class="ico"><use href="#i-grid"/></svg><span class="tip">Rooms</span></button>
+        <button class="rail-btn" data-act="chat" aria-label="Concierge chat"><svg class="ico"><use href="#i-chat"/></svg><span class="tip">Concierge</span></button>
+      </div>
+      <div class="rail-group glass">
+        <button class="rail-btn" data-pop="popMember" aria-label="Membership"><svg class="ico"><use href="#i-user"/></svg><span class="tip">Lumora Circle</span></button>
+        <button class="rail-btn has-dot" data-pop="popToday" aria-label="Today at Lumora"><svg class="ico"><use href="#i-bell"/></svg><span class="tip">Today</span></button>
+      </div>
+      <div class="rail-group glass">
+        <button class="rail-btn" data-pop="popSettings" aria-label="Settings"><svg class="ico"><use href="#i-sliders"/></svg><span class="tip">Settings</span></button>
+        <button class="rail-btn" data-theme-set="dark" aria-label="Dark theme"><svg class="ico"><use href="#i-moon"/></svg><span class="tip">Night</span></button>
+        <button class="rail-btn" data-theme-set="light" aria-label="Light theme"><svg class="ico"><use href="#i-sun"/></svg><span class="tip">Day</span></button>
+      </div>
+
+      <div class="pop glass" id="popMember" role="dialog" aria-label="Lumora Circle">
+        <p class="pop-title">Lumora Circle</p>
+        <p class="pop-text">Members enjoy late check out, a welcome spa credit and a free night on every fifth stay.</p>
+        <a class="btn btn-ink btn-sm" href="#newsletter">Join the circle</a>
+      </div>
+      <div class="pop glass" id="popToday" role="dialog" aria-label="Today at Lumora">
+        <p class="pop-title">Today at Lumora</p>
+        <ul class="pop-list">
+          <li><b>06:30</b><span>Sunrise yoga</span><em>Cliff deck</em></li>
+          <li><b>12:00</b><span>Ceviche class</span><em>Salt</em></li>
+          <li><b>19:00</b><span>Chef's table</span><em>Ember</em></li>
+          <li><b>21:30</b><span>Stargazing</span><em>Rooftop</em></li>
+        </ul>
+      </div>
+      <div class="pop glass" id="popSettings" role="dialog" aria-label="Settings">
+        <p class="pop-title">Settings</p>
+        <label class="switch"><span>Camera tour autoplay</span><input type="checkbox" id="setAuto" checked><i></i></label>
+        <label class="switch"><span>Film grain</span><input type="checkbox" id="setGrain" checked><i></i></label>
+        <label class="switch"><span>Mouse parallax</span><input type="checkbox" id="setParallax" checked><i></i></label>
+      </div>
+    </aside>
+
+    <!-- Left card -->
+    <div class="hcard hcard-left rv-hero">
+      <h2>Find The Perfect Stay</h2>
+      <p>Forty eight suites and villas between the desert and the sea. Choose a view, choose a pace, and let us handle the rest.</p>
+      <div class="hl-row">
+        <div class="hl-stat"><b><span class="count" data-to="48">0</span></b><span>Suites and villas</span></div>
+        <a class="circle-btn magnetic" href="#rooms" aria-label="See rooms"><svg class="ico"><use href="#i-up-right"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Brand badge -->
+    <a class="badge rv-hero" href="#stay" aria-label="Scroll to explore">
+      <svg class="badge-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="ringPath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+        <text><textPath href="#ringPath">Scroll to explore ✦ Lumora Los Cabos ✦</textPath></text>
+      </svg>
+      <svg class="badge-mark" viewBox="0 0 24 24"><use href="#i-logo"/></svg>
+    </a>
+
+    <!-- Scene card -->
+    <div class="hcard hcard-right glass rv-hero" id="sceneCard">
+      <div class="hud" id="hud">
+        <button class="hud-play" id="tourPlay" aria-label="Pause camera tour"><svg class="ico i-pause"><use href="#i-pause"/></svg><svg class="ico i-play"><use href="#i-play"/></svg></button>
+        <div class="hud-meta">
+          <p class="hud-top"><span class="rec"></span>Live tour <span class="hud-time" id="tourTime">00:00</span></p>
+          <p class="hud-chapter" id="tourChapter">The compound</p>
+        </div>
+        <div class="hud-arrows">
+          <button id="tourPrev" aria-label="Previous scene"><svg class="ico"><use href="#i-left"/></svg></button>
+          <button id="tourNext" aria-label="Next scene"><svg class="ico"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="hud-segs" id="tourSegs"></div>
+      <div class="sc-head">
+        <div>
+          <p class="sc-kicker sw" style="--d:0" id="scKicker">Scene 1 of 7 · Outside</p>
+          <h3 class="sc-title sw" style="--d:1" id="scTitle">Palm Courtyard</h3>
+          <p class="sc-loc sw" style="--d:2"><svg class="ico"><use href="#i-pin"/></svg><span id="scLoc">Km 19 Coastal Road, Los Cabos</span></p>
+        </div>
+        <button class="circle-btn light magnetic" id="scOpen" aria-label="Open details"><svg class="ico"><use href="#i-up-right"/></svg></button>
+      </div>
+      <p class="sc-text sw" style="--d:3" id="scText"></p>
+      <div class="sc-foot">
+        <ul class="sc-specs sw" style="--d:4" id="scSpecs"></ul>
+        <div class="sc-actions sw" style="--d:5">
+          <button class="act" id="actLove" aria-label="Love this place"><span class="act-ic"><svg class="ico"><use href="#i-heart"/></svg></span><small>Love</small></button>
+          <button class="act" id="actSave" aria-label="Save this place"><span class="act-ic"><svg class="ico"><use href="#i-bookmark"/></svg></span><small>Save</small></button>
+          <button class="act" id="actShare" aria-label="Share"><span class="act-ic"><svg class="ico"><use href="#i-share"/></svg></span><small>Share</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAY / INTRO -->
+<section class="band intro" id="stay">
+  <div class="wrap">
+    <div class="intro-top">
+      <div>
+        <span class="label rv"><svg class="ico"><use href="#i-spark"/></svg>Welcome to Lumora</span>
+        <p class="statement" id="statement">Lumora sits on a quiet cliff where the desert meets the ocean. Forty eight suites and villas open to the light, the gardens and the sea, made for slow mornings and long golden evenings.</p>
+      </div>
+      <div class="intro-copy rv" style="--d:2">
+        <p>Every room faces the water. Every path leads to shade. From the first coffee on your terrace to the last light on the pool, the day moves at your pace.</p>
+        <a class="btn btn-ink magnetic" href="#rooms">Explore the rooms <svg class="ico"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+    <div class="intro-grid">
+      <figure class="intro-a rv rv-clip"><img src="assets/img/dusk.jpg" alt="A modern villa glowing at dusk among trees" loading="lazy" decoding="async" width="1100" height="733" data-parallax="0.08"></figure>
+      <div class="stats">
+        <div class="stat rv" style="--d:0"><b><span class="count" data-to="48">0</span></b><span>Suites and villas</span></div>
+        <div class="stat rv" style="--d:1"><b><span class="count" data-to="12">0</span><small>ha</small></b><span>Of desert gardens</span></div>
+        <div class="stat rv" style="--d:2"><b><span class="count" data-to="3">0</span></b><span>Infinity pools</span></div>
+        <div class="stat rv" style="--d:3"><b><span class="count" data-to="24">0</span><small>h</small></b><span>Concierge, every day</span></div>
+      </div>
+      <figure class="intro-b rv rv-clip" style="--d:2"><img src="assets/img/balcony.jpg" alt="A wooden balcony with chairs facing a golden sunset" loading="lazy" decoding="async" width="1100" height="825" data-parallax="0.1"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-row"><div class="mq-track" id="mq1"></div></div>
+  <div class="mq-row alt"><div class="mq-track" id="mq2"></div></div>
+</div>
+
+<!-- ROOMS -->
+<section class="band rooms" id="rooms">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="label rv"><svg class="ico"><use href="#i-bed"/></svg>Rooms and suites</span>
+        <h2 class="h2 rv" style="--d:1">A Room For Every Kind Of Quiet</h2>
+        <p class="lead rv" style="--d:2">From cozy kings above the lagoon pool to a three bedroom residence with its own chef. Tap any room to look inside.</p>
+      </div>
+      <div class="tabs glass rv" id="roomTabs" role="tablist" aria-label="Filter rooms" style="--d:3">
+        <span class="tab-ind"></span>
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="suites">Suites</button>
+        <button role="tab" aria-selected="false" data-f="villas">Villas</button>
+        <button role="tab" aria-selected="false" data-f="residences">Residences</button>
+      </div>
+    </div>
+    <div class="room-grid" id="roomGrid"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="band exps" id="experiences">
+  <div class="wrap">
+    <div class="head-center">
+      <span class="label rv"><svg class="ico"><use href="#i-sunset"/></svg>Experiences</span>
+      <h2 class="h2 rv" style="--d:1">Days That Unfold Slowly</h2>
+      <p class="lead rv" style="--d:2">Swim, rest, eat well, repeat. Everything you need is a short walk through the palms.</p>
+    </div>
+    <div class="bento">
+      <article class="exp rv rv-clip" style="grid-area:pool" data-cursor="Explore">
+        <img src="assets/img/pool.jpg" alt="An infinity pool lined with palm trees" loading="lazy" decoding="async">
+        <div class="exp-cap glass"><span class="exp-ic"><svg class="ico"><use href="#i-waves"/></svg></span><div><h3>Infinity Pools</h3><div class="exp-more"><p>Three pools step down the cliff, the last one ending right where the horizon begins. The lowest terrace is for adults only.</p></div></div></div>
+      </article>
+      <article class="exp rv rv-clip" style="grid-area:spa;--d:1" data-cursor="Explore">
+        <img src="assets/img/spa.jpg" alt="A guest receiving a massage with warm oil" loading="lazy" decoding="async">
+        <div class="exp-cap glass"><span class="exp-ic"><svg class="ico"><use href="#i-leaf"/></svg></span><div><h3>Cliff Spa</h3><div class="exp-more"><p>Desert sage, sea salt and warm stone rituals in treatment rooms carved into the rock.</p></div></div></div>
+      </article>
+      <article class="exp rv rv-clip" style="grid-area:cabanas;--d:2" data-cursor="Explore">
+        <img src="assets/img/cabanas.jpg" alt="Draped cabanas beside a pool at sunset" loading="lazy" decoding="async">
+        <div class="exp-cap glass"><span class="exp-ic"><svg class="ico"><use href="#i-sunset"/></svg></span><div><h3>Sunset Cabanas</h3><div class="exp-more"><p>Private daybeds, chilled towels and a little bell for anything you need until the stars come out.</p></div></div></div>
+      </article>
+      <article class="exp rv rv-clip" style="grid-area:dining;--d:1" data-cursor="Explore">
+        <img src="assets/img/dining.jpg" alt="A terrace restaurant set above the sea" loading="lazy" decoding="async">
+        <div class="exp-cap glass"><span class="exp-ic"><svg class="ico"><use href="#i-fork"/></svg></span><div><h3>Ocean Terrace</h3><div class="exp-more"><p>Long lunches above the waves with seafood from the morning catch and citrus from our garden.</p></div></div></div>
+      </article>
+      <article class="exp rv rv-clip" style="grid-area:beach;--d:2" data-cursor="Explore">
+        <img src="assets/img/beach.jpg" alt="A wooden beach pavilion on white sand" loading="lazy" decoding="async">
+        <div class="exp-cap glass"><span class="exp-ic"><svg class="ico"><use href="#i-spark"/></svg></span><div><h3>Beach Club</h3><div class="exp-more"><p>A sheltered cove with paddle boards, snorkel gear and a quiet bar right on the sand.</p></div></div></div>
+      </article>
+      <article class="exp rv rv-clip" style="grid-area:terrace;--d:3" data-cursor="Explore">
+        <img src="assets/img/terrace.jpg" alt="A resort terrace by the ocean under a pink sky" loading="lazy" decoding="async">
+        <div class="exp-cap glass"><span class="exp-ic"><svg class="ico"><use href="#i-star"/></svg></span><div><h3>Golden Hour Deck</h3><div class="exp-more"><p>Live guitar, mezcal tastings and the best sunset seat on the coast, every single evening.</p></div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GROUNDS MAP -->
+<section class="band grounds" id="grounds">
+  <div class="wrap grounds-wrap">
+    <div class="grounds-side">
+      <span class="label rv"><svg class="ico"><use href="#i-pin"/></svg>The grounds</span>
+      <h2 class="h2 rv" style="--d:1">Explore The Compound</h2>
+      <p class="lead rv" style="--d:2">Twelve hectares of palms, pools and sea air. Tap a point on the map to see what is there.</p>
+      <ol class="places" id="places">
+        <li><button data-spot="0" class="is-on"><i>1</i><span><b>Lagoon Pool</b><small>Two minutes from the lobby</small></span></button></li>
+        <li><button data-spot="1"><i>2</i><span><b>Beach Club</b><small>Four minutes, down the cliff path</small></span></button></li>
+        <li><button data-spot="2"><i>3</i><span><b>Palm Garden</b><small>Right outside the Garden Pavilions</small></span></button></li>
+        <li><button data-spot="3"><i>4</i><span><b>Cliff Lounge</b><small>Six minutes, at the northern point</small></span></button></li>
+        <li><button data-spot="4"><i>5</i><span><b>Ocean Horizon</b><small>Whales pass from December to March</small></span></button></li>
+      </ol>
+    </div>
+    <div class="map rv rv-scale" id="map" data-cursor="Explore">
+      <img src="assets/img/aerial.jpg" alt="Aerial view of the resort pool, palms and ocean" loading="lazy" decoding="async" width="1920" height="1281">
+      <div class="map-shade"></div>
+      <button class="spot" style="--x:74%;--y:80%" data-spot="0" aria-label="Lagoon Pool"><i>1</i></button>
+      <button class="spot" style="--x:38%;--y:63%" data-spot="1" aria-label="Beach Club"><i>2</i></button>
+      <button class="spot" style="--x:14%;--y:78%" data-spot="2" aria-label="Palm Garden"><i>3</i></button>
+      <button class="spot" style="--x:90%;--y:58%" data-spot="3" aria-label="Cliff Lounge"><i>4</i></button>
+      <button class="spot" style="--x:52%;--y:32%" data-spot="4" aria-label="Ocean Horizon"><i>5</i></button>
+      <div class="spot-card glass" id="spotCard">
+        <p class="spot-k" id="spotK">Pool</p>
+        <p class="spot-t" id="spotT">Lagoon Pool</p>
+        <p class="spot-d" id="spotD"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section class="band dining" id="dining">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="label rv"><svg class="ico"><use href="#i-fork"/></svg>Dining</span>
+        <h2 class="h2 rv" style="--d:1">Three Kitchens, One View</h2>
+      </div>
+      <div class="tabs glass rv" id="dineTabs" role="tablist" aria-label="Restaurants" style="--d:2">
+        <span class="tab-ind"></span>
+        <button role="tab" aria-selected="true" data-v="0">Salt</button>
+        <button role="tab" aria-selected="false" data-v="1">Ember</button>
+        <button role="tab" aria-selected="false" data-v="2">Lune</button>
+      </div>
+    </div>
+    <div class="dine rv" id="dine">
+      <div class="dine-media">
+        <img class="dine-img is-on" src="assets/img/dining.jpg" alt="Salt restaurant terrace above the sea" loading="lazy" decoding="async">
+        <img class="dine-img" src="assets/img/restaurant.jpg" alt="Ember dining room with warm lighting" loading="lazy" decoding="async">
+        <img class="dine-img" src="assets/img/terrace.jpg" alt="Lune rooftop terrace at sunset" loading="lazy" decoding="async">
+        <figure class="dine-float" data-parallax="-0.1"><img src="assets/img/plate.jpg" alt="A plated dish of fresh seafood" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="dine-body">
+        <p class="dine-k swp" id="dineK">Seafood by the sea</p>
+        <h3 class="dine-t swp" id="dineT">Salt</h3>
+        <p class="dine-d swp" id="dineD"></p>
+        <div class="dine-cols swp">
+          <div><p class="mini">Hours</p><ul class="hours" id="dineH"></ul></div>
+          <div><p class="mini">Try the</p><ul class="dishes" id="dineS"></ul></div>
+        </div>
+        <button class="btn btn-ink magnetic" id="dineBook">Reserve a table <svg class="ico"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-sticky">
+    <div class="wrap gallery-head">
+      <div>
+        <span class="label rv"><svg class="ico"><use href="#i-expand"/></svg>Gallery</span>
+        <h2 class="h2 rv" style="--d:1">Moments Around Lumora</h2>
+      </div>
+      <div class="gallery-meta rv" style="--d:2"><span id="galCount">01</span><i class="gal-bar"><b id="galBar"></b></i><span>11</span></div>
+    </div>
+    <div class="gallery-track" id="galTrack">
+      <figure class="g-item w" data-cursor="Open"><img src="assets/img/tropical.jpg" alt="Thatched villas around a turquoise pool below green mountains" loading="lazy" decoding="async"><figcaption>Morning swim</figcaption></figure>
+      <figure class="g-item t" data-cursor="Open"><img src="assets/img/umbrellas.jpg" alt="Pool deck with white umbrellas and loungers" loading="lazy" decoding="async"><figcaption>Lagoon deck</figcaption></figure>
+      <figure class="g-item" data-cursor="Open"><img src="assets/img/deck.jpg" alt="Infinity pool deck framed by trees over the sea" loading="lazy" decoding="async"><figcaption>Edge of the sea</figcaption></figure>
+      <figure class="g-item t" data-cursor="Open"><img src="assets/img/shore.jpg" alt="A beach seen through palm trees" loading="lazy" decoding="async"><figcaption>Path to the cove</figcaption></figure>
+      <figure class="g-item w" data-cursor="Open"><img src="assets/img/thatch.jpg" alt="Thatched roofs and palms around a pool" loading="lazy" decoding="async"><figcaption>Palm garden</figcaption></figure>
+      <figure class="g-item" data-cursor="Open"><img src="assets/img/tub.jpg" alt="A freestanding bathtub in a bright bathroom" loading="lazy" decoding="async"><figcaption>Stone bath</figcaption></figure>
+      <figure class="g-item t" data-cursor="Open"><img src="assets/img/poolvilla.jpg" alt="A white villa with a private pool" loading="lazy" decoding="async"><figcaption>Villa afternoon</figcaption></figure>
+      <figure class="g-item" data-cursor="Open"><img src="assets/img/stonebath.jpg" alt="A minimal bathroom with a glass shower" loading="lazy" decoding="async"><figcaption>Rain shower</figcaption></figure>
+      <figure class="g-item w" data-cursor="Open"><img src="assets/img/grounds.jpg" alt="Pool and restaurant lit at dusk" loading="lazy" decoding="async"><figcaption>Blue hour</figcaption></figure>
+      <figure class="g-item" data-cursor="Open"><img src="assets/img/balcony.jpg" alt="Balcony at sunset" loading="lazy" decoding="async"><figcaption>Last light</figcaption></figure>
+      <figure class="g-item t" data-cursor="Open"><img src="assets/img/cabanas.jpg" alt="Cabanas at sunset" loading="lazy" decoding="async"><figcaption>Cabana hour</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="offers">
+  <div class="offers-bg" aria-hidden="true"><img src="assets/img/tropical.jpg" alt="" loading="lazy" decoding="async" data-parallax="0.15"></div>
+  <div class="wrap">
+    <div class="head-center light">
+      <span class="label glass rv"><svg class="ico"><use href="#i-star"/></svg>Stay offers</span>
+      <h2 class="h2 rv" style="--d:1">Packages Worth The Trip</h2>
+      <p class="lead rv" style="--d:2">Prices are per stay for two guests, with breakfast every morning.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="offer glass rv" style="--d:0">
+        <p class="offer-k">2 nights</p>
+        <h3>Slow Weekend</h3>
+        <p class="offer-p"><small>from</small> $1,180</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Signature King Room</li><li><svg class="ico"><use href="#i-check"/></svg>Sunset sailing for two</li><li><svg class="ico"><use href="#i-check"/></svg>Late check out at 3 pm</li></ul>
+        <button class="btn btn-glass" data-pkg="weekend">Choose package</button>
+      </article>
+      <article class="offer glass featured rv" style="--d:1">
+        <span class="offer-flag">Most loved</span>
+        <p class="offer-k">4 nights</p>
+        <h3>Honeymoon Escape</h3>
+        <p class="offer-p"><small>from</small> $3,400</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Ocean Glass Suite</li><li><svg class="ico"><use href="#i-check"/></svg>Private dinner on the beach</li><li><svg class="ico"><use href="#i-check"/></svg>Couples ritual at the Cliff Spa</li><li><svg class="ico"><use href="#i-check"/></svg>Champagne on arrival</li></ul>
+        <button class="btn btn-sun" data-pkg="honeymoon">Choose package</button>
+      </article>
+      <article class="offer glass rv" style="--d:2">
+        <p class="offer-k">5 nights</p>
+        <h3>Wellness Reset</h3>
+        <p class="offer-p"><small>from</small> $3,950</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Sky Deck Retreat</li><li><svg class="ico"><use href="#i-check"/></svg>Daily sunrise yoga</li><li><svg class="ico"><use href="#i-check"/></svg>Three spa rituals</li><li><svg class="ico"><use href="#i-check"/></svg>Seasonal wellness menu</li></ul>
+        <button class="btn btn-glass" data-pkg="wellness">Choose package</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="band book" id="book">
+  <div class="wrap book-wrap">
+    <div class="book-bg" aria-hidden="true"><img src="assets/img/deck.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="book-copy">
+      <span class="label glass rv"><svg class="ico"><use href="#i-cal"/></svg>Reservations</span>
+      <h2 class="h2 rv" style="--d:1">Plan Your Stay</h2>
+      <p class="rv" style="--d:2">Pick your dates and room, and our reservations team will confirm everything within a day. No payment is taken until you approve the final details.</p>
+      <ul class="book-perks rv" style="--d:3">
+        <li><svg class="ico"><use href="#i-check"/></svg>Best rate when you book with us</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Free cancellation up to 7 days before arrival</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Breakfast for two every morning</li>
+      </ul>
+    </div>
+
+    <form class="book-form glass rv rv-scale" id="bookForm" novalidate>
+      <div class="bf-grid">
+        <button type="button" class="field fdate" id="fIn" aria-haspopup="dialog"><span class="f-l"><svg class="ico"><use href="#i-cal"/></svg>Check in</span><span class="f-v" id="vIn">Select</span></button>
+        <button type="button" class="field fdate" id="fOut" aria-haspopup="dialog"><span class="f-l"><svg class="ico"><use href="#i-cal"/></svg>Check out</span><span class="f-v" id="vOut">Select</span></button>
+        <div class="cal glass" id="cal" role="dialog" aria-label="Choose your dates"></div>
+
+        <div class="field">
+          <span class="f-l"><svg class="ico"><use href="#i-users"/></svg>Adults</span>
+          <div class="step" data-step="adults"><button type="button" data-d="-1" aria-label="Fewer adults"><svg class="ico"><use href="#i-minus"/></svg></button><output id="nAdults">2</output><button type="button" data-d="1" aria-label="More adults"><svg class="ico"><use href="#i-plus"/></svg></button></div>
+        </div>
+        <div class="field">
+          <span class="f-l"><svg class="ico"><use href="#i-users"/></svg>Children</span>
+          <div class="step" data-step="children"><button type="button" data-d="-1" aria-label="Fewer children"><svg class="ico"><use href="#i-minus"/></svg></button><output id="nChildren">0</output><button type="button" data-d="1" aria-label="More children"><svg class="ico"><use href="#i-plus"/></svg></button></div>
+        </div>
+
+        <label class="field wide"><span class="f-l"><svg class="ico"><use href="#i-bed"/></svg>Room</span><span class="sel"><select id="fRoom"></select><svg class="ico"><use href="#i-down"/></svg></span></label>
+        <label class="field wide"><span class="f-l"><svg class="ico"><use href="#i-star"/></svg>Package</span><span class="sel"><select id="fPkg"><option value="none">No package</option><option value="weekend">Slow Weekend</option><option value="honeymoon">Honeymoon Escape</option><option value="wellness">Wellness Reset</option></select><svg class="ico"><use href="#i-down"/></svg></span></label>
+
+        <label class="field"><span class="f-l"><svg class="ico"><use href="#i-user"/></svg>Full name</span><input id="fName" name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label class="field"><span class="f-l"><svg class="ico"><use href="#i-mail"/></svg>Email</span><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="field wide"><span class="f-l"><svg class="ico"><use href="#i-chat"/></svg>Special requests</span><textarea id="fNote" rows="2" placeholder="Celebrations, dietary needs, arrival time"></textarea></label>
+      </div>
+
+      <div class="bf-sum">
+        <div class="sum-rows" id="sumRows"></div>
+        <div class="sum-total"><span>Total for your stay</span><b id="sumTotal">$0</b></div>
+        <p class="bf-err" id="bfErr" role="alert"></p>
+        <button class="btn btn-sun btn-wide magnetic" type="submit" id="bfSubmit"><span>Request reservation</span><i class="spin"></i></button>
+      </div>
+
+      <div class="bf-done" id="bfDone" aria-live="polite">
+        <svg class="done-check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
+        <h3 id="doneTitle">Request received</h3>
+        <p id="doneText"></p>
+        <button type="button" class="btn btn-glass" id="bfAgain">Plan another stay</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band contact" id="contact">
+  <div class="wrap contact-wrap">
+    <div class="contact-map rv rv-scale" id="contactMap">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="m-sea1"/><stop offset="1" class="m-sea2"/></linearGradient>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="m-dot"/></pattern>
+        </defs>
+        <rect width="600" height="420" fill="url(#sea)"/>
+        <g class="m-wave" fill="none" stroke-width="1.2">
+          <path d="M40 400c30-8 60-8 90 0s60 8 90 0"/><path d="M300 390c30-8 60-8 90 0s60 8 90 0"/><path d="M420 330c30-8 60-8 90 0s60 8 90 0"/><path d="M180 410c30-8 60-8 90 0"/>
+        </g>
+        <path d="M0 0H600V214C560 232 520 250 470 262C420 274 384 298 334 314C292 328 250 330 210 340C160 352 120 372 80 380C50 386 20 392 0 396Z" class="m-land"/>
+        <path d="M0 0H600V214C560 232 520 250 470 262C420 274 384 298 334 314C292 328 250 330 210 340C160 352 120 372 80 380C50 386 20 392 0 396Z" fill="url(#dots)"/>
+        <g class="m-contour" fill="none" stroke-width="1"><path d="M40 300c80-40 160-50 240-70s160-60 260-60"/><path d="M60 230c90-30 170-40 250-60s150-60 250-70"/><path d="M90 150c80-20 160-30 230-50s140-40 230-50"/></g>
+        <path class="m-road" d="M60 372C160 350 260 332 340 308C420 286 470 262 560 226" fill="none" stroke-width="5" stroke-linecap="round"/>
+        <path class="m-route" id="route" d="M468 118C446 160 476 204 440 240C410 270 384 292 352 304" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 9"/>
+        <g transform="translate(468 118)"><circle r="15" class="m-pinbg"/><use href="#i-plane" x="-8" y="-8" width="16" height="16" class="m-plane" fill="none" stroke-width="1.8"/></g>
+        <circle cx="520" cy="246" r="6" class="m-town"/>
+        <circle cx="110" cy="368" r="6" class="m-town"/>
+        <g transform="translate(352 304)"><circle class="pulse p1" r="12"/><circle class="pulse p2" r="12"/><circle r="11" fill="#2b1f74" stroke="#fff" stroke-width="3"/></g>
+      </svg>
+      <span class="map-tag glass" style="left:58.6%;top:72%">Lumora</span>
+      <span class="map-tag small" style="left:78%;top:22%">Airport</span>
+      <span class="map-tag small" style="left:86.6%;top:52%">Old town</span>
+      <span class="map-tag small" style="left:18.3%;top:82%">Marina</span>
+      <span class="map-tag small sea" style="left:70%;top:90%">Sea of Cortez</span>
+    </div>
+    <div class="contact-info">
+      <span class="label rv"><svg class="ico"><use href="#i-pin"/></svg>Getting here</span>
+      <h2 class="h2 rv" style="--d:1">Closer Than It Feels</h2>
+      <ul class="travel rv" style="--d:2">
+        <li><span class="t-ic"><svg class="ico"><use href="#i-plane"/></svg></span><div><b>Los Cabos International Airport</b><small>25 minutes by private car</small></div></li>
+        <li><span class="t-ic"><svg class="ico"><use href="#i-car"/></svg></span><div><b>Old town and art district</b><small>15 minutes, with a free shuttle every hour</small></div></li>
+        <li><span class="t-ic"><svg class="ico"><use href="#i-waves"/></svg></span><div><b>Private beach cove</b><small>2 minutes on foot</small></div></li>
+      </ul>
+      <div class="contact-cards rv" style="--d:3">
+        <div class="c-card glass"><svg class="ico"><use href="#i-pin"/></svg><p>Km 19 Coastal Road<br>Los Cabos, Mexico</p></div>
+        <div class="c-card glass"><svg class="ico"><use href="#i-phone"/></svg><p><a href="tel:+526245550188">+52 624 555 0188</a><br>Front desk, all hours</p></div>
+        <div class="c-card glass"><svg class="ico"><use href="#i-mail"/></svg><p><a href="mailto:stay@lumoracabos.com">stay@lumoracabos.com</a><br>Replies within a day</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="news" id="newsletter">
+        <h3>Letters From The Coast</h3>
+        <p>Seasonal offers, new menus and the odd whale sighting. One email a month.</p>
+        <form class="news-form glass" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn btn-sun" type="submit">Subscribe <svg class="ico"><use href="#i-send"/></svg></button>
+        </form>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </div>
+      <div class="foot-cols">
+        <div><p class="mini">Stay</p><a href="#rooms">Rooms and suites</a><a href="#offers">Offers</a><a href="#book">Reservations</a></div>
+        <div><p class="mini">Discover</p><a href="#experiences">Experiences</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a></div>
+        <div><p class="mini">Follow</p><a href="#top">Instagram</a><a href="#top">Pinterest</a><a href="#top">YouTube</a></div>
+      </div>
+    </div>
+    <p class="wordmark" id="wordmark" aria-hidden="true">Lumora</p>
+    <div class="foot-bottom">
+      <p>© 2026 Lumora Los Cabos. All rights reserved.</p>
+      <p>Photography from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Room modal -->
+<div class="modal" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-box glass">
+    <button class="modal-x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="rm-media"><img id="rmImg" src="" alt=""><span class="rm-tag glass" id="rmTag"></span></div>
+    <div class="rm-body">
+      <h3 id="rmTitle"></h3>
+      <p class="rm-text" id="rmText"></p>
+      <ul class="rm-specs" id="rmSpecs"></ul>
+      <p class="mini">In the room</p>
+      <ul class="chips" id="rmAmen"></ul>
+      <div class="rm-foot">
+        <p class="rm-price"><b id="rmPrice"></b><small>per night</small></p>
+        <button class="btn btn-sun" id="rmBook">Reserve this room <svg class="ico"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-x glass" data-lb="close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <button class="lb-nav prev glass" data-lb="prev" aria-label="Previous photo"><svg class="ico"><use href="#i-left"/></svg></button>
+  <figure class="lb-fig"><img id="lbImg" src="" alt=""><figcaption><span id="lbCap"></span><span id="lbNum"></span></figcaption></figure>
+  <button class="lb-nav next glass" data-lb="next" aria-label="Next photo"><svg class="ico"><use href="#i-right"/></svg></button>
+</div>
+
+<!-- Concierge chat -->
+<button class="chat-fab glass" id="chatFab" aria-label="Open concierge chat" aria-expanded="false"><svg class="ico c-open"><use href="#i-chat"/></svg><svg class="ico c-close"><use href="#i-x"/></svg><span class="fab-dot"></span></button>
+<div class="chat glass" id="chat" role="dialog" aria-label="Concierge chat" aria-hidden="true">
+  <div class="chat-head">
+    <span class="chat-av"><svg class="ico"><use href="#i-logo"/></svg></span>
+    <div><b>Lumora Concierge</b><small><i class="online"></i>Online now</small></div>
+  </div>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button>Check in time</button><button>Airport transfer</button><button>Spa booking</button><button>Pets</button>
+  </div>
+  <form class="chat-form" id="chatForm"><input id="chatIn" placeholder="Ask us anything" aria-label="Message" autocomplete="off"><button aria-label="Send"><svg class="ico"><use href="#i-send"/></svg></button></form>
+</div>
+
+<button class="totop glass" id="toTop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle class="ring-p" id="ringP" cx="24" cy="24" r="21"/></svg>
+  <svg class="ico up"><use href="#i-right"/></svg>
+</button>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
