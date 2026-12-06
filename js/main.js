@@ -46,6 +46,9 @@ const SCENES = [
     from: 'scale(1.1)', to: 'translate3d(0,2%,0) scale(1.5)', origin: '50% 58%', enter: 'push' }
 ];
 
+const LOVES = [438, 362, 291, 247, 318, 526, 604];
+const SAVES = [157, 96, 120, 64, 88, 214, 287];
+
 const ROOMS = [
   { id: 'ocean', name: 'Ocean Glass Suite', cat: 'suites', tag: 'Suite', img: 'suite.jpg', alt: 'Ocean Glass Suite with a wooden bed and glass walls', size: 86, guests: 2, bed: 'King bed', view: 'Ocean view', price: 640,
     text: 'A glass walled bedroom set into the rock, with a deep stone bath, a daybed by the window and the sea filling every frame.',
@@ -163,10 +166,8 @@ const hero = $('#top');
 const frame = $('#frame');
 const tourEl = $('#tour');
 const flashEl = $('#flash');
-const hud = $('#hud');
-const chapterEl = $('#tourChapter');
-const timeEl = $('#tourTime');
-const playBtn = $('#tourPlay');
+const badge = $('#badge');
+const badgeP = $('#badgeP');
 
 const layers = SCENES.map(s => {
   const d = document.createElement('div');
@@ -266,16 +267,14 @@ $('#tourPrev').addEventListener('click', prevScene);
 
 function setPlaying(v) {
   tour.playing = v;
-  hud.classList.toggle('paused', !v);
-  playBtn.setAttribute('aria-label', v ? 'Pause camera tour' : 'Play camera tour');
+  badge.classList.toggle('paused', !v);
+  badge.setAttribute('aria-label', v ? 'Pause camera tour' : 'Play camera tour');
   $('#setAuto').checked = v;
   syncTourState();
 }
-playBtn.addEventListener('click', () => setPlaying(!tour.playing));
+badge.addEventListener('click', () => { setPlaying(!tour.playing); toast(tour.playing ? 'Camera tour playing' : 'Camera tour paused'); });
 
 function updateHud(n) {
-  chapterEl.textContent = SCENES[n].chapter;
-  if (!reduce) chapterEl.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)' });
   segs.forEach((b, k) => {
     b.classList.toggle('done', k < n);
     b.firstElementChild.style.width = '';
@@ -297,8 +296,8 @@ function updateCard(n) {
     $('#scLoc').textContent = s.loc;
     $('#scText').textContent = s.text;
     $('#scSpecs').innerHTML = s.specs.map(([ic, t]) => `<li><svg class="ico"><use href="#i-${ic}"/></svg>${t}</li>`).join('');
-    $('#actLove').classList.toggle('on', liked.has(n));
-    $('#actSave').classList.toggle('on', saved.has(n));
+    setAct($('#actLove'), liked.has(n), LOVES[n] + (liked.has(n) ? 1 : 0), '#loveN');
+    setAct($('#actSave'), saved.has(n), SAVES[n] + (saved.has(n) ? 1 : 0), '#saveN');
     card.classList.add('pre');
     card.classList.remove('out');
     void card.offsetWidth;
@@ -306,6 +305,14 @@ function updateCard(n) {
   }, tour.started ? 260 : 0);
 }
 
+function setAct(b, on, n, sel) {
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', String(on));
+  $(sel).textContent = n.toLocaleString('en-US');
+}
+function bumpCount(sel) {
+  if (!reduce) $(sel).animate([{ transform: 'translateY(-6px)', color: 'var(--sun)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+}
 function burst(el) {
   if (reduce) return;
   for (let i = 0; i < 10; i++) {
@@ -320,13 +327,15 @@ function burst(el) {
 $('#actLove').addEventListener('click', e => {
   const b = e.currentTarget, n = tour.i;
   liked.has(n) ? liked.delete(n) : liked.add(n);
-  b.classList.toggle('on', liked.has(n));
+  setAct(b, liked.has(n), LOVES[n] + (liked.has(n) ? 1 : 0), '#loveN');
+  bumpCount('#loveN');
   if (liked.has(n)) burst(b.firstElementChild);
 });
 $('#actSave').addEventListener('click', e => {
   const b = e.currentTarget, n = tour.i;
   saved.has(n) ? saved.delete(n) : saved.add(n);
-  b.classList.toggle('on', saved.has(n));
+  setAct(b, saved.has(n), SAVES[n] + (saved.has(n) ? 1 : 0), '#saveN');
+  bumpCount('#saveN');
   toast(saved.has(n) ? `${SCENES[n].title} saved to your wishlist` : 'Removed from your wishlist');
 });
 $('#actShare').addEventListener('click', async () => {
@@ -360,6 +369,90 @@ if (fine && !reduce) {
   frame.addEventListener('pointerleave', () => { frame.style.setProperty('--mx', 0); frame.style.setProperty('--my', 0); });
 }
 
+/* ---------- Frame cutouts (the liquid notches) ---------- */
+const media = $('#media'), leftCard = $('#leftCard'), railCol = $('#railCol'), scEdge = $('#scEdge');
+const shown = el => el.offsetParent !== null;
+function roundPath(pts, rads, flags) {
+  const n = pts.length, f = v => +v.toFixed(2);
+  const info = pts.map((p, i) => {
+    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+    const l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const d1 = l1 ? [(p[0] - a[0]) / l1, (p[1] - a[1]) / l1] : [0, 0];
+    const d2 = l2 ? [(b[0] - p[0]) / l2, (b[1] - p[1]) / l2] : [0, 0];
+    return { p, l1, l2, d1, d2, sweep: d1[0] * d2[1] - d1[1] * d2[0] >= 0 ? 1 : 0 };
+  });
+  const fl = flags || info.map(v => v.sweep);
+  let d = '';
+  info.forEach((v, i) => {
+    const r = Math.max(0, Math.min(rads[i], v.l1 / 2, v.l2 / 2));
+    const s = [v.p[0] - v.d1[0] * r, v.p[1] - v.d1[1] * r], e = [v.p[0] + v.d2[0] * r, v.p[1] + v.d2[1] * r];
+    d += `${i ? 'L' : 'M'}${f(s[0])} ${f(s[1])}A${f(r)} ${f(r)} 0 0 ${fl[i]} ${f(e[0])} ${f(e[1])}`;
+  });
+  return { d: d + 'Z', flags: fl };
+}
+let notchDepth = 84;
+function heroPoints(closed) {
+  const w = media.clientWidth, h = media.clientHeight;
+  const big = innerWidth > 760, R = big ? 36 : 24, RN = 40, r = 30, S = 7;
+  const pts = [], rad = [];
+  const add = (x, y, rr) => { pts.push([x, y]); rad.push(rr); };
+  const navTop = parseFloat(getComputedStyle(nav).top) || 0;
+  const mTop = hero.offsetTop + frame.offsetTop + media.offsetTop;
+  add(0, 0, R);
+  if (shown(searchEl)) {
+    const g = 12, half = searchEl.offsetWidth / 2 + g;
+    const depth = navTop + searchEl.offsetTop + searchEl.offsetHeight + g - mTop;
+    notchDepth = depth;
+    const c = w / 2, dd = closed ? 0 : depth;
+    add(c - half, 0, RN); add(c - half, dd, RN); add(c + half, dd, RN); add(c + half, 0, RN);
+  } else {
+    notchDepth = navTop + exBtn.offsetTop + exBtn.offsetHeight - mTop;
+  }
+  add(w, 0, R); add(w, h, R);
+  if (shown(leftCard)) {
+    const cL = leftCard.offsetLeft, cR = cL + leftCard.offsetWidth, cT = closed ? h : leftCard.offsetTop;
+    add(cR, h, R); add(cR, cT, r);
+    if (shown(railCol)) {
+      const colR = railCol.offsetLeft + railCol.offsetWidth, colT = closed ? h : railCol.offsetTop;
+      add(cL, cT, r); add(cL, h, S); add(colR, h, S); add(colR, colT, r); add(0, colT, R);
+    } else {
+      add(0, cT, R);
+    }
+  } else {
+    add(0, h, R);
+  }
+  return { pts, rad };
+}
+let flowing = false;
+function layoutHero(intro) {
+  if (flowing && !intro) return;
+  const fin = heroPoints(false), open = roundPath(fin.pts, fin.rad);
+  frame.style.setProperty('--nd', notchDepth + 'px');
+  if (intro && !reduce) {
+    const c = heroPoints(true);
+    media.style.clipPath = `path('${roundPath(c.pts, c.rad, open.flags).d}')`;
+    void media.offsetWidth;
+    flowing = true;
+    media.classList.add('flow');
+    requestAnimationFrame(() => { media.style.clipPath = `path('${open.d}')`; });
+    setTimeout(() => { media.classList.remove('flow'); flowing = false; layoutHero(); }, 1700);
+  } else {
+    media.style.clipPath = `path('${open.d}')`;
+  }
+  layoutCard();
+}
+function layoutCard() {
+  const cw = card.offsetWidth, ch = card.offsetHeight, cut = badge.offsetWidth + 24;
+  const { d } = roundPath([[0, 0], [cw, 0], [cw, ch], [cut, ch], [cut, ch - cut], [0, ch - cut]], [30, 30, 30, 30, 24, 30]);
+  card.style.clipPath = `path('${d}')`;
+  scEdge.setAttribute('d', d);
+}
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => layoutHero()).observe(frame);
+  new ResizeObserver(() => layoutCard()).observe(card);
+}
+if (document.fonts) document.fonts.ready.then(() => layoutHero());
+
 /* ---------- Rail, popovers and settings ---------- */
 const pops = $$('.pop');
 const closePops = () => { pops.forEach(p => p.classList.remove('open')); $$('[data-pop]').forEach(b => b.setAttribute('aria-expanded', 'false')); };
@@ -381,7 +474,10 @@ $$('[data-act]').forEach(b => b.addEventListener('click', () => {
   if (act === 'home') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   if (act === 'rooms') go('#rooms');
   if (act === 'chat') openChat();
-  if (act === 'search') { go('#book'); setTimeout(() => openCal(0), reduce ? 50 : 900); }
+  if (act === 'search') {
+    if (shown(searchEl) && scrollY < 40) setTimeout(() => openDrop('dates'), 0);
+    else { go('#book'); setTimeout(() => openCal(0), reduce ? 50 : 900); }
+  }
 }));
 
 $('#setAuto').addEventListener('change', e => setPlaying(e.target.checked));
@@ -391,41 +487,113 @@ $('#setParallax').addEventListener('change', e => {
   if (!parallaxOn) { frame.style.setProperty('--mx', 0); frame.style.setProperty('--my', 0); }
 });
 
-/* ---------- Navbar ---------- */
+/* ---------- Navbar (fixed, three glass pieces) ---------- */
 const nav = $('#nav');
-const navLinks = $$('#navLinks a');
-const navInd = $('#navInd');
-let activeLink = null, navHover = false;
-function placeInd(a) {
-  if (!a) { navInd.style.opacity = 0; return; }
-  navInd.style.opacity = 1;
-  navInd.style.left = a.offsetLeft + 'px';
-  navInd.style.width = a.offsetWidth + 'px';
-}
-function markLink(a) { navLinks.forEach(l => l.classList.toggle('on', l === a)); placeInd(a); }
-navLinks.forEach(a => {
-  a.addEventListener('mouseenter', () => { navHover = true; markLink(a); });
-  a.addEventListener('focus', () => markLink(a));
+const exBtn = $('#exploreBtn'), explore = $('#explore'), exList = $('#exList'), exInd = $('#exInd');
+const exLinks = $$('a', exList), exMedia = $('#exMedia'), exCap = $('#exCap');
+const exImgs = exLinks.map(a => {
+  const im = new Image();
+  im.alt = '';
+  im.decoding = 'async';
+  im.loading = 'lazy';
+  im.src = IMG + a.dataset.img;
+  exMedia.insertBefore(im, exCap);
+  return im;
 });
-$('#navLinks').addEventListener('mouseleave', () => { navHover = false; markLink(activeLink); });
-const spy = [...navLinks.map(a => ({ el: $(a.getAttribute('href')), link: a })), { el: $('#offers'), link: null }, { el: $('#book'), link: null }]
-  .sort((a, b) => a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-
-/* Mobile menu */
-const menu = $('#menu'), burger = $('#burger');
-let menuOpen = false;
-function toggleMenu(v = !menuOpen) {
-  menuOpen = v;
-  menu.classList.toggle('open', v);
-  nav.classList.toggle('menu-open', v);
-  menu.setAttribute('aria-hidden', String(!v));
-  burger.setAttribute('aria-expanded', String(v));
-  burger.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
-  body.classList.toggle('lock', v);
-  if (v) nav.classList.remove('hide');
+let activeLink = null;
+function previewLink(a) {
+  const i = exLinks.indexOf(a);
+  exImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+  exCap.textContent = a.dataset.note;
+  exInd.style.setProperty('--y', a.offsetTop + 'px');
+  exInd.style.setProperty('--h', a.offsetHeight + 'px');
 }
-burger.addEventListener('click', () => toggleMenu());
-$$('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+function setExplore(v) {
+  explore.classList.toggle('open', v);
+  explore.setAttribute('aria-hidden', String(!v));
+  exBtn.setAttribute('aria-expanded', String(v));
+  if (v) { closeDrops(); previewLink(activeLink || exLinks[0]); }
+}
+exLinks.forEach(a => {
+  a.addEventListener('mouseenter', () => previewLink(a));
+  a.addEventListener('focus', () => previewLink(a));
+  a.addEventListener('click', () => setExplore(false));
+});
+exList.addEventListener('mouseleave', () => previewLink(activeLink || exLinks[0]));
+exBtn.addEventListener('click', e => { e.stopPropagation(); setExplore(!explore.classList.contains('open')); });
+explore.addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', () => setExplore(false));
+function markLink(a) { exLinks.forEach(l => l.classList.toggle('on', l === a)); }
+const spy = exLinks.map(a => ({ el: $(a.getAttribute('href')), link: a }));
+
+/* Search pill: check in, room type, max price */
+const searchEl = $('#search');
+const navCal = $('#navCal');
+const drops = { dates: $('#dropDates'), type: $('#dropType'), price: $('#dropPrice') };
+const sfBtns = $$('.sf', searchEl);
+const CATS = [['all', 'All rooms'], ['suites', 'Suites'], ['villas', 'Villas'], ['residences', 'Residences']];
+const PRICES = [[Infinity, 'Any price'], [600, '$600'], [1000, '$1,000'], [1500, '$1,500'], [3000, '$3,000']];
+const RF = { cat: 'all', max: Infinity };
+const matchRoom = (r, cat = RF.cat, max = RF.max) => (cat === 'all' || r.cat === cat) && r.price <= max;
+const countRooms = (cat, max) => ROOMS.filter(r => matchRoom(r, cat, max)).length;
+const stays = n => n + (n === 1 ? ' stay' : ' stays');
+function renderDrops() {
+  drops.type.innerHTML = CATS.map(([v, t], i) => {
+    const n = countRooms(v, RF.max);
+    return `<button type="button" class="sf-opt${n ? '' : ' none'}" role="option" style="--i:${i}" data-cat="${v}" aria-selected="${v === RF.cat}">${t}<small>${stays(n)}</small></button>`;
+  }).join('');
+  drops.price.innerHTML = PRICES.map(([v, t], i) => {
+    const n = countRooms(RF.cat, v);
+    return `<button type="button" class="sf-opt${n ? '' : ' none'}" role="option" style="--i:${i}" data-max="${v}" aria-selected="${v === RF.max}">${v === Infinity ? t : 'Up to ' + t}<small>${stays(n)}</small></button>`;
+  }).join('');
+}
+function closeDrops() {
+  Object.values(drops).forEach(d => d.classList.remove('open'));
+  sfBtns.forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+function openDrop(k) {
+  const was = drops[k].classList.contains('open');
+  closeDrops();
+  setExplore(false);
+  if (was) return;
+  const btn = sfBtns.find(b => b.dataset.drop === k);
+  if (k === 'dates') openCal(0, navCal);
+  else { renderDrops(); drops[k].style.setProperty('--x', (btn.offsetLeft + btn.offsetWidth / 2) + 'px'); }
+  drops[k].classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+}
+sfBtns.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openDrop(b.dataset.drop); }));
+searchEl.addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', closeDrops);
+function bumpVal(sel, txt) {
+  const el = $(sel);
+  el.textContent = txt;
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+}
+function afterSearch() {
+  const n = countRooms(RF.cat, RF.max);
+  toast(n ? `${stays(n)} match your search` : 'Nothing matches yet, try a higher price');
+  const r = $('#rooms').getBoundingClientRect();
+  if (r.top > innerHeight * .5 || r.bottom < innerHeight * .3) setTimeout(() => go('#rooms'), 250);
+}
+drops.type.addEventListener('click', e => {
+  const o = e.target.closest('[data-cat]');
+  if (!o) return;
+  roomTabsCtl.pick(CATS.findIndex(c => c[0] === o.dataset.cat));
+  closeDrops();
+  afterSearch();
+});
+drops.price.addEventListener('click', e => {
+  const o = e.target.closest('[data-max]');
+  if (!o) return;
+  RF.max = +o.dataset.max;
+  bumpVal('#sfPrice', PRICES.find(p => p[0] === RF.max)[1]);
+  applyRooms();
+  closeDrops();
+  afterSearch();
+});
 
 /* ---------- Reveal and counters ---------- */
 const revealIO = new IntersectionObserver(es => es.forEach(e => {
@@ -468,16 +636,17 @@ function litWords() {
 const wordmark = $('#wordmark');
 wordmark.innerHTML = [...wordmark.textContent.trim()].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('');
 
-/* ---------- Marquee ---------- */
-const MQ1 = ['Infinity pools', 'Cliff spa', 'Ocean dining', 'Sunset cabanas', 'Private beach cove', 'Stargazing deck', 'Desert gardens'];
-const MQ2 = ['Slow mornings', 'Golden evenings', 'Whale season', 'Mezcal tastings', 'Sunrise yoga', 'Open air suites', 'Fresh from the sea'];
-const fillTrack = (el, list) => { const h = list.map(w => `<span>${w}</span>`).join(''); el.innerHTML = h + h + h + h; };
-fillTrack($('#mq1'), MQ1);
-fillTrack($('#mq2'), MQ2);
-const mqAnims = reduce ? [] : [
-  $('#mq1').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 70000, iterations: Infinity }),
-  $('#mq2').animate([{ transform: 'translateX(-50%)' }, { transform: 'translateX(0)' }], { duration: 70000, iterations: Infinity })
-];
+/* ---------- Ticker ---------- */
+const TICK = [['waves', 'Infinity pools'], ['leaf', 'Cliff spa'], ['fork', 'Ocean dining'], ['sunset', 'Sunset cabanas'], ['spark', 'Private beach cove'], ['star', 'Stargazing deck'], ['clock', 'Slow mornings'], ['plane', 'Airport transfers'], ['heart', 'Golden evenings']];
+const ticker = $('#ticker');
+{
+  const h = TICK.map(([ic, t]) => `<span class="tk-item"><span class="tk-ic"><svg class="ico"><use href="#i-${ic}"/></svg></span>${t}</span>`).join('');
+  ticker.innerHTML = h + h + h + h;
+}
+const mqAnims = reduce ? [] : [ticker.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 90000, iterations: Infinity })];
+let tkHover = false;
+ticker.parentElement.addEventListener('pointerenter', () => { tkHover = true; });
+ticker.parentElement.addEventListener('pointerleave', () => { tkHover = false; });
 let mqSpeed = 1, scrollVel = 0;
 
 /* ---------- Rooms ---------- */
@@ -539,10 +708,26 @@ function initTabs(el, onPick) {
   return { pick: i => pick(btns[i]) };
 }
 
-initTabs($('#roomTabs'), b => {
-  const f = b.dataset.f, cards = $$('.room', roomGrid);
+const roomEmpty = $('#roomEmpty');
+function setCat(cat) {
+  if (cat !== RF.cat) bumpVal('#sfType', CATS.find(c => c[0] === cat)[1]);
+  RF.cat = cat;
+  applyRooms();
+}
+function applyRooms() {
+  const cards = $$('.room', roomGrid);
   const first = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
-  cards.forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+  let n = 0;
+  cards.forEach(c => {
+    const ok = matchRoom(ROOMS.find(r => r.id === c.dataset.id));
+    c.classList.toggle('hide', !ok);
+    if (ok) n++;
+  });
+  roomEmpty.hidden = n > 0;
+  if (!n) {
+    const what = RF.cat === 'all' ? 'stays' : RF.cat;
+    $('#roomEmptyText').textContent = `No ${what} up to ${money(RF.max)} a night yet. Try a higher price or another room type.`;
+  }
   cards.forEach(c => {
     if (c.classList.contains('hide')) return;
     c.classList.add('in');
@@ -554,6 +739,13 @@ initTabs($('#roomTabs'), b => {
       c.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.16,1,.3,1)' });
     }
   });
+  return n;
+}
+const roomTabsCtl = initTabs($('#roomTabs'), b => setCat(b.dataset.f));
+$('#roomReset').addEventListener('click', () => {
+  RF.max = Infinity;
+  bumpVal('#sfPrice', 'Any price');
+  if (RF.cat === 'all') applyRooms(); else roomTabsCtl.pick(0);
 });
 
 /* Room modal */
@@ -583,7 +775,7 @@ function closeModal() {
   if (!modal.classList.contains('open')) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
-  if (!menuOpen) body.classList.remove('lock');
+  body.classList.remove('lock');
   if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
 $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
@@ -654,14 +846,15 @@ initTabs($('#dineTabs'), b => {
 $('#dineBook').addEventListener('click', () => openChat(`I would like to reserve a table at ${VENUES[venueI].name}`));
 
 /* ---------- Gallery ---------- */
-const gallery = $('#gallery'), galTrack = $('#galTrack'), galItems = $$('.g-item', galTrack);
+const gallery = $('#gallery'), galTrack = $('#galTrack'), galItems = $$('.g-item', galTrack), galSticky = $('.gallery-sticky', gallery);
+const gutter = () => parseFloat(getComputedStyle(root).getPropertyValue('--gut')) || 18;
 const galCount = $('#galCount');
 let galDist = 0, galPinned = false;
 function sizeGallery() {
   galPinned = innerWidth > 900 && !reduce;
   if (!galPinned) { gallery.style.removeProperty('--gh'); return; }
-  galDist = Math.max(0, galTrack.scrollWidth - innerWidth);
-  gallery.style.setProperty('--gh', (innerHeight + galDist) + 'px');
+  galDist = Math.max(0, galTrack.scrollWidth - galSticky.clientWidth);
+  gallery.style.setProperty('--gh', (galSticky.offsetHeight + galDist) + 'px');
 }
 function setGalProgress(p) {
   gallery.style.setProperty('--gp', p);
@@ -671,7 +864,7 @@ function scrollGallery() {
   if (!galPinned) return;
   const r = gallery.getBoundingClientRect();
   if (r.bottom < 0 || r.top > innerHeight) return;
-  const p = galDist ? clamp(-r.top / galDist, 0, 1) : 0;
+  const p = galDist ? clamp((gutter() - r.top) / galDist, 0, 1) : 0;
   galTrack.style.setProperty('--gx', (-p * galDist) + 'px');
   setGalProgress(p);
   galItems.forEach((it, i) => {
@@ -768,6 +961,7 @@ function renderSum() {
   $('#sumRows').innerHTML = html;
   $('#vIn').textContent = fmtD(B.in);
   $('#vOut').textContent = fmtD(B.out);
+  $('#sfDate').textContent = fmtS(B.in);
   $('#nAdults').textContent = B.adults;
   $('#nChildren').textContent = B.children;
   animateTotal(base + extra + tax);
@@ -797,7 +991,7 @@ $$('[data-pkg]').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* Calendar */
-let calView = new Date(B.in.getFullYear(), B.in.getMonth(), 1), stage = 0;
+let calView = new Date(B.in.getFullYear(), B.in.getMonth(), 1), stage = 0, calHost = cal;
 const monthStart = d => new Date(d.getFullYear(), d.getMonth(), 1);
 function monthHTML(m) {
   const y = m.getFullYear(), mo = m.getMonth(), first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
@@ -818,16 +1012,18 @@ function monthHTML(m) {
 }
 function renderCal() {
   const m2 = new Date(calView.getFullYear(), calView.getMonth() + 1, 1);
-  cal.innerHTML = `<div class="cal-top"><p>${stage ? 'Now choose your check out date' : 'Choose your check in date'}</p>
+  calHost.innerHTML = `<div class="cal-top"><p>${stage ? 'Now choose your check out date' : 'Choose your check in date'}</p>
     <div class="cal-navs"><button type="button" data-nav="-1" aria-label="Previous month"${+calView <= +monthStart(today0) ? ' disabled' : ''}><svg class="ico"><use href="#i-left"/></svg></button>
     <button type="button" data-nav="1" aria-label="Next month"><svg class="ico"><use href="#i-right"/></svg></button></div></div>
     <div class="cal-months">${monthHTML(calView)}${monthHTML(m2)}</div>`;
 }
-function openCal(st) {
+function openCal(st, host = cal) {
+  if (host === cal) closeDrops();
+  calHost = host;
   stage = st;
-  calView = monthStart(st ? B.out : B.in);
-  if (st) calView = monthStart(B.in);
+  calView = monthStart(B.in);
   renderCal();
+  if (host !== cal) return;
   cal.classList.add('open');
   fIn.classList.toggle('open', st === 0);
   fOut.classList.toggle('open', st === 1);
@@ -835,8 +1031,9 @@ function openCal(st) {
 function closeCal() { cal.classList.remove('open'); fIn.classList.remove('open'); fOut.classList.remove('open'); }
 fIn.addEventListener('click', e => { e.stopPropagation(); cal.classList.contains('open') && stage === 0 ? closeCal() : openCal(0); });
 fOut.addEventListener('click', e => { e.stopPropagation(); cal.classList.contains('open') && stage === 1 ? closeCal() : openCal(1); });
-cal.addEventListener('click', e => {
+function calClick(e, host) {
   e.stopPropagation();
+  calHost = host;
   const nb = e.target.closest('[data-nav]');
   if (nb) { calView = new Date(calView.getFullYear(), calView.getMonth() + +nb.dataset.nav, 1); renderCal(); return; }
   const d = e.target.closest('.cal-d');
@@ -847,16 +1044,19 @@ cal.addEventListener('click', e => {
     B.in = dt;
     B.out = addDays(dt, len);
     stage = 1;
-    fIn.classList.remove('open'); fOut.classList.add('open');
+    if (host === cal) { fIn.classList.remove('open'); fOut.classList.add('open'); }
     renderCal(); renderSum();
   } else {
     B.out = dt;
     renderSum();
     stage = 0;
     renderCal();
-    setTimeout(closeCal, 380);
+    if (host === cal) setTimeout(closeCal, 380);
+    else setTimeout(() => { closeDrops(); toast(`${fmtS(B.in)} to ${fmtS(B.out)}, ${nights()} night${nights() > 1 ? 's' : ''}`); }, 380);
   }
-});
+}
+cal.addEventListener('click', e => calClick(e, cal));
+navCal.addEventListener('click', e => calClick(e, navCal));
 document.addEventListener('click', closeCal);
 
 /* Submit */
@@ -994,19 +1194,16 @@ function onScroll() {
 
   hero.style.setProperty('--hp', reduce ? 0 : clamp(y / vh, 0, 1));
 
-  nav.classList.toggle('scrolled', y > 40);
+  nav.classList.toggle('scrolled', y > 6);
   body.classList.toggle('past-hero', y > vh * .45);
   const dy = y - lastY;
-  if (Math.abs(dy) > 5) {
-    if (!menuOpen && !navHover) nav.classList.toggle('hide', dy > 0 && y > vh * .9);
-    lastY = y;
-  }
+  lastY = y;
   scrollVel = Math.max(scrollVel, Math.abs(dy));
 
-  // scroll spy
+  // scroll spy for the explore menu
   let cur = null;
-  if (y > vh * .5) spy.forEach(s => { if (s.el.getBoundingClientRect().top <= vh * .38) cur = s.link; });
-  if (cur !== activeLink) { activeLink = cur; if (!navHover) markLink(cur); }
+  spy.forEach(s => { if (s.el.getBoundingClientRect().top <= vh * .38) cur = s.link; });
+  if (cur !== activeLink) { activeLink = cur; markLink(cur); }
 
   toTop.classList.toggle('show', y > vh);
   ringP.style.strokeDashoffset = 132 * (1 - p);
@@ -1022,10 +1219,10 @@ function onScroll() {
   ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-addEventListener('resize', () => { sizeGallery(); onScroll(); placeInd(activeLink); });
+addEventListener('resize', () => { sizeGallery(); onScroll(); });
 
 /* ---------- Main loop ---------- */
-let last = performance.now(), lastSec = -1;
+let last = performance.now();
 function loop(now) {
   const dt = Math.min(now - last, 100);
   last = now;
@@ -1035,16 +1232,12 @@ function loop(now) {
     if (tour.t >= D) nextScene();
   }
   if (tour.i >= 0) {
-    const seg = segs[tour.i].firstElementChild;
-    seg.style.width = clamp(tour.t / D * 100, 0, 100) + '%';
-    const sec = Math.floor(tour.clock / 1000);
-    if (sec !== lastSec) {
-      lastSec = sec;
-      timeEl.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
-    }
+    const k = clamp(tour.t / D, 0, 1);
+    segs[tour.i].firstElementChild.style.width = k * 100 + '%';
+    badgeP.style.strokeDashoffset = (289.03 * (1 - k)).toFixed(1);
   }
   if (mqAnims.length) {
-    mqSpeed = lerp(mqSpeed, 1 + Math.min(scrollVel * .22, 7), .08);
+    mqSpeed = lerp(mqSpeed, tkHover ? .2 : 1 + Math.min(scrollVel * .22, 7), .08);
     scrollVel *= .9;
     mqAnims.forEach(a => { a.playbackRate = mqSpeed; });
   }
@@ -1057,7 +1250,7 @@ function loop(now) {
 
 /* ---------- Global keys ---------- */
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeModal(); closeLb(); closeChat(); closePops(); closeCal(); if (menuOpen) toggleMenu(false); return; }
+  if (e.key === 'Escape') { closeModal(); closeLb(); closeChat(); closePops(); closeCal(); closeDrops(); setExplore(false); return; }
   if (lb.classList.contains('open')) {
     if (e.key === 'ArrowRight') showLb(lbI + 1);
     if (e.key === 'ArrowLeft') showLb(lbI - 1);
@@ -1099,6 +1292,7 @@ function start() {
   body.classList.add('ready');
   tour.started = true;
   runScene(0, 'flash');
+  layoutHero(true);
   initCounters();
   sizeGallery();
   onScroll();
